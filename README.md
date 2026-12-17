@@ -1,3 +1,39 @@
+# ICOOR v5.0 — scientific website & research portfolio
+
+## Aggiornamento dalla v4 (non reinstallare Supabase)
+
+1. Salva un backup del repository e del database ICOOR. Crea un branch `redesign-v5` su GitHub e, se possibile, utilizza un database di staging per il collaudo. Il database reale non è stato modificato da questo pacchetto.
+2. Verifica che la migrazione v4 `supabase/06_site_content.sql` sia già stata eseguita e che `/european-projects` esista. Esegui `supabase/08_portfolio.sql` sul database di collaudo: aggiunge due colonne JSONB, aggiorna testi di seed riconoscibili e integra il portfolio. Non ripetere gli SQL di schema o admin. Esegui `supabase/09_portfolio_check.sql` e controlla che i 42 progetti attesi siano presenti, i duplicati assenti e `exposed_drafts=0`. Il numero pubblicato può essere inferiore se esistono bozze: la migrazione ne conserva lo stato.
+3. Estrai lo ZIP patch nella radice del branch (oppure usa il progetto completo). Conserva i file e i media personalizzati. Usa GitHub Desktop se l'upload da browser salta cartelle. Non committare file .env o credenziali. Il branch Vercel Preview deve avere le variabili Supabase già configurate per il database di collaudo. Facendo la migrazione sul database di produzione, anche la v4 pubblica può mostrare i nuovi contenuti: la preview da sola non isola i dati.
+4. Esegui `npm install`, `npm run check`, `npm test`, `npm run build`. Su Vercel apri la preview del branch; non promuovere prima di collaudare. Imposta `NEXT_PUBLIC_SITE_URL` al dominio pubblico previsto per canonical e sitemap. Non cambiare DNS.
+5. Prova `/`, `/european-projects`, `/zevup`, `/nous`, `/sensei`, `/5g-meta-2`, `/5gmeta`, `/admin`, `/transparency-in-administration`, `/api/health`, `/sitemap.xml`, `/robots.txt`. Testa filtri combinati, demo shortest path, vista smartphone e tastiera. Accedi con admin esistente; prova aggiornamento, bozza, pubblicazione, associazione logo dalla libreria e link media; verifica da utente anonimo che bozze e relativi allegati siano inaccessibili. Verifica inoltre notizie, pagine storiche e allegati.
+6. Dopo backup e review, applica 08 e 09 al database reale e unisci il branch nel ramo di produzione. Il rollback del codice è tramite Vercel/GitHub; il rollback dei dati richiede il backup, non cancellare colonne o record alla cieca.
+
+## Logo e asset
+
+Il portfolio non carica loghi da server esterni: usa un file locale approvato o un'immagine caricata e associata nel CMS, altrimenti mostra un acronimo neutro. I file binari non sono stati scaricati nell'ambiente di preparazione. `scripts/portfolio-sources.json` raccoglie fonti e riferimenti ai kit; la matrice `verification.csv` distingue candidato da logo verificato.
+
+Dopo avere verificato autorizzazioni e licenze:
+
+```sh
+python scripts/download_project_logos.py --authorized --download
+# Controlla logo-review/<nome>/candidate.*; rinomina i loghi corretti in logo.png / logo.jpg ecc.
+# Per kit ZIP e progetti senza asset diretto, inserisci manualmente il logo ufficiale nella stessa cartella.
+python scripts/download_project_logos.py --authorized --install
+```
+
+Il secondo comando installa soltanto immagini esplicitamente selezionate, scrive `public/projects`, `public/assets`, `lib/local-assets.mjs` e il report. Per SVG, scarica e verifica sicurezza e contenuto manualmente; non incorporare SVG non revisionati. Alternativa: carica il logo direttamente nel CMS e selezionalo nel progetto. I riferimenti ai kit non sono una prova che i file siano stati acquisiti. Per fotografie, news e documentazione v4 restano i riferimenti e lo script legacy: non sono tutti archiviati localmente.
+
+## Stato delle verifiche
+
+- 42 schede di progetto nel dataset di migrazione (34 storiche, 8 aggiuntive; ZEV-UP aggiornato senza un secondo record). Database remoto non ispezionato.
+- 27 test unitari locali superati; controllo import e file richiesti superato; 34 file JS/JSX analizzati sintatticamente senza errori.
+- Build Next.js non completata: `npm install` fallisce con EAI_AGAIN su registry.npmjs.org. Non è stato svolto un test browser, TypeScript semantico, audit WCAG, test remoto Auth/RLS, esecuzione migrazione o deployment preview.
+- Fonti ufficiali e dati verificati elencati nella matrice; contributi, date, budget, coordinatori, loghi e descrizioni integrali non tutti disponibili. Nessuna mappa di partner non verificati, nessun emblema o dicitura di finanziamento inventata. Layout, typography, performance e accessibilità da validare sul deployment reale.
+
+---
+
+# Documentazione precedente v4 (storico)
 # ICOOR v4.0 — contenuti istituzionali e sito pubblico
 
 ## Aggiornamento del progetto v3 già funzionante

@@ -17,6 +17,6 @@ for name,url in assets.items():
   filename=('icoor-logo' if name=='logo' else name)+ext;(target/filename).write_bytes(data);mapping[url]='/assets/'+filename;print('OK',name,filename)
  except Exception as e:errors.append({'name':name,'url':url,'error':str(e)});print('UNAVAILABLE',name,str(e))
  time.sleep(.2)
-(root/'lib/local-assets.mjs').write_text('export const LOCAL_ASSETS = '+json.dumps(mapping,indent=2)+';\n',encoding='utf8')
+manifest=root/'lib/local-assets.mjs'; previous=json.loads(manifest.read_text().split('=',1)[1].strip().rstrip(';')); previous.update(mapping); manifest.write_text('export const LOCAL_ASSETS = '+json.dumps(previous,indent=2)+';\n',encoding='utf8')
 (root/'scripts/assets-report.json').write_text(json.dumps({'downloaded':len(mapping),'failures':errors},indent=2),encoding='utf8')
 print(f'{len(mapping)}/{len(assets)} assets downloaded. Review assets-report.json. Commit public/assets and lib/local-assets.mjs together.')
