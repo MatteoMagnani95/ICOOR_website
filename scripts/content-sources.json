@@ -1,0 +1,578 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "source": "https://www.icoor.it/home",
+      "kind": "page",
+      "title": "ICOOR"
+    },
+    {
+      "path": "/who-we-are-giusto",
+      "source": "https://www.icoor.it/who-we-are-giusto",
+      "kind": "page",
+      "title": "About Us"
+    },
+    {
+      "path": "/members-2",
+      "source": "https://www.icoor.it/members-2",
+      "kind": "page",
+      "title": "Members"
+    },
+    {
+      "path": "/mission-2",
+      "source": "https://www.icoor.it/mission-2",
+      "kind": "page",
+      "title": "Mission"
+    },
+    {
+      "path": "/expertise",
+      "source": "https://www.icoor.it/expertise",
+      "kind": "page",
+      "title": "Expertise"
+    },
+    {
+      "path": "/networks-partners",
+      "source": "https://www.icoor.it/networks-partners",
+      "kind": "page",
+      "title": "Networks & Partners"
+    },
+    {
+      "path": "/operation-research",
+      "source": "https://www.icoor.it/operation-research",
+      "kind": "page",
+      "title": "Work With Us"
+    },
+    {
+      "path": "/what-we-do",
+      "source": "https://www.icoor.it/what-we-do",
+      "kind": "page",
+      "title": "What We Do"
+    },
+    {
+      "path": "/research-pubblication",
+      "source": "https://www.icoor.it/research-pubblication",
+      "kind": "page",
+      "title": "Research"
+    },
+    {
+      "path": "/our-projects",
+      "source": "https://www.icoor.it/our-projects",
+      "kind": "page",
+      "title": "Projects"
+    },
+    {
+      "path": "/contributions",
+      "source": "https://www.icoor.it/contributions",
+      "kind": "page",
+      "title": "Focus"
+    },
+    {
+      "path": "/european-projects",
+      "source": "https://www.icoor.it/european-projects",
+      "kind": "page",
+      "title": "Projects"
+    },
+    {
+      "path": "/contact",
+      "source": "https://www.icoor.it/contact",
+      "kind": "page",
+      "title": "Contacts"
+    },
+    {
+      "path": "/news-events",
+      "source": "https://www.icoor.it/news-events",
+      "kind": "page",
+      "title": "News & Events"
+    },
+    {
+      "path": "/transparency-in-administration",
+      "source": "https://www.icoor.it/transparency-in-administration",
+      "kind": "page",
+      "title": "Amministrazione trasparente"
+    },
+    {
+      "path": "/zevup",
+      "source": "https://www.icoor.it/zevup",
+      "kind": "project",
+      "title": "ZEV-UP"
+    },
+    {
+      "path": "/keystone",
+      "source": "https://www.icoor.it/keystone",
+      "kind": "project",
+      "title": "KEYSTONE"
+    },
+    {
+      "path": "/sinfonica-2",
+      "source": "https://www.icoor.it/sinfonica-2",
+      "kind": "project",
+      "title": "SINFONICA"
+    },
+    {
+      "path": "/olga-4",
+      "source": "https://www.icoor.it/olga-4",
+      "kind": "project",
+      "title": "OLGA"
+    },
+    {
+      "path": "/mobidatalab",
+      "source": "https://www.icoor.it/mobidatalab",
+      "kind": "project",
+      "title": "MobiDataLab"
+    },
+    {
+      "path": "/5g-meta-2",
+      "source": "https://www.icoor.it/5g-meta-2",
+      "kind": "project",
+      "title": "5G META"
+    },
+    {
+      "path": "/5g-loginnov",
+      "source": "https://www.icoor.it/5g-loginnov",
+      "kind": "project",
+      "title": "5G-LOGINNOV"
+    },
+    {
+      "path": "/echarge4drivers-2",
+      "source": "https://www.icoor.it/echarge4drivers-2",
+      "kind": "project",
+      "title": "eCharge4Drivers"
+    },
+    {
+      "path": "/fenix",
+      "source": "https://www.icoor.it/fenix",
+      "kind": "project",
+      "title": "FENIX"
+    },
+    {
+      "path": "/plan4res-2",
+      "source": "https://www.icoor.it/plan4res-2",
+      "kind": "project",
+      "title": "plan4res"
+    },
+    {
+      "path": "/elviten",
+      "source": "https://www.icoor.it/elviten",
+      "kind": "project",
+      "title": "ELVITEN"
+    },
+    {
+      "path": "/aeolix",
+      "source": "https://www.icoor.it/aeolix",
+      "kind": "project",
+      "title": "AEOLIX"
+    },
+    {
+      "path": "/nemo",
+      "source": "https://www.icoor.it/nemo",
+      "kind": "project",
+      "title": "NeMo"
+    },
+    {
+      "path": "/optitruck",
+      "source": "https://www.icoor.it/optitruck",
+      "kind": "project",
+      "title": "optiTruck"
+    },
+    {
+      "path": "/success",
+      "source": "https://www.icoor.it/success",
+      "kind": "project",
+      "title": "SUCCESS"
+    },
+    {
+      "path": "/co-gistics",
+      "source": "https://www.icoor.it/co-gistics",
+      "kind": "project",
+      "title": "CO-GISTICS"
+    },
+    {
+      "path": "/m2ce",
+      "source": "https://www.icoor.it/m2ce",
+      "kind": "project",
+      "title": "m2c=+e"
+    },
+    {
+      "path": "/citylog",
+      "source": "https://www.icoor.it/citylog",
+      "kind": "project",
+      "title": "citylog"
+    },
+    {
+      "path": "/smartcem",
+      "source": "https://www.icoor.it/smartcem",
+      "kind": "project",
+      "title": "sm@artCEM"
+    },
+    {
+      "path": "/heero2",
+      "source": "https://www.icoor.it/heero2",
+      "kind": "project",
+      "title": "Heero"
+    },
+    {
+      "path": "/saferider",
+      "source": "https://www.icoor.it/saferider",
+      "kind": "project",
+      "title": "SAFERIDER"
+    },
+    {
+      "path": "/id4ev",
+      "source": "https://www.icoor.it/id4ev",
+      "kind": "project",
+      "title": "ID4EV"
+    },
+    {
+      "path": "/acdc",
+      "source": "https://www.icoor.it/acdc",
+      "kind": "project",
+      "title": "ACDC"
+    },
+    {
+      "path": "/deserve",
+      "source": "https://www.icoor.it/deserve",
+      "kind": "project",
+      "title": "DESERVE"
+    },
+    {
+      "path": "/mmove",
+      "source": "https://www.icoor.it/mmove",
+      "kind": "project",
+      "title": "Mmove"
+    },
+    {
+      "path": "/eurofot",
+      "source": "https://www.icoor.it/eurofot",
+      "kind": "project",
+      "title": "EuroFOT"
+    },
+    {
+      "path": "/asset",
+      "source": "https://www.icoor.it/asset",
+      "kind": "project",
+      "title": "ASSET"
+    },
+    {
+      "path": "/arrival",
+      "source": "https://www.icoor.it/arrival",
+      "kind": "project",
+      "title": "ARRIVAL"
+    },
+    {
+      "path": "/isi-padas",
+      "source": "https://www.icoor.it/isi-padas",
+      "kind": "project",
+      "title": "Isi-PADAS"
+    },
+    {
+      "path": "/device",
+      "source": "https://www.icoor.it/device",
+      "kind": "project",
+      "title": "Device"
+    },
+    {
+      "path": "/ameplm",
+      "source": "https://www.icoor.it/ameplm",
+      "kind": "project",
+      "title": "amePLM"
+    },
+    {
+      "path": "/iuwmm",
+      "source": "https://www.icoor.it/iuwmm",
+      "kind": "project",
+      "title": "IUWMM"
+    },
+    {
+      "path": "/ontime",
+      "source": "https://www.icoor.it/ontime",
+      "kind": "project",
+      "title": "ON-TIME"
+    },
+    {
+      "path": "/sail",
+      "source": "https://www.icoor.it/sail",
+      "kind": "project",
+      "title": "SAIL"
+    },
+    {
+      "path": "/rtr2024",
+      "source": "https://www.icoor.it/rtr2024",
+      "kind": "news",
+      "title": "ICOOR’s projects at the RTR2024"
+    },
+    {
+      "path": "/zev-up",
+      "source": "https://www.icoor.it/zev-up",
+      "kind": "news",
+      "title": "ZEV-UP is starting!"
+    },
+    {
+      "path": "/its-2023",
+      "source": "https://www.icoor.it/its-2023",
+      "kind": "news",
+      "title": "ICOOR goes to ITS"
+    },
+    {
+      "path": "/sinfonica-hasselt-university",
+      "source": "https://www.icoor.it/sinfonica-hasselt-university",
+      "kind": "news",
+      "title": "SINFONICA project at the University of Hasselt"
+    },
+    {
+      "path": "/eucad-2023",
+      "source": "https://www.icoor.it/eucad-2023",
+      "kind": "news",
+      "title": "EUCAD Conference 2023: Discussing the future of CCAM"
+    },
+    {
+      "path": "/automotive-week-2023",
+      "source": "https://www.icoor.it/automotive-week-2023",
+      "kind": "news",
+      "title": "ICOOR at the Automotive Week 2023"
+    },
+    {
+      "path": "/sinfonica-reggio-emilia",
+      "source": "https://www.icoor.it/sinfonica-reggio-emilia",
+      "kind": "news",
+      "title": "SINFONICA team in Reggio Emilia!"
+    },
+    {
+      "path": "/tra-2022",
+      "source": "https://www.icoor.it/tra-2022",
+      "kind": "news",
+      "title": "ICOOR at the TRA conference"
+    },
+    {
+      "path": "/sinfonica-at-the-ccam",
+      "source": "https://www.icoor.it/sinfonica-at-the-ccam",
+      "kind": "news",
+      "title": "SINFONICA at the CCAM association"
+    },
+    {
+      "path": "/sinfonica-meets-the-suaave-project",
+      "source": "https://www.icoor.it/sinfonica-meets-the-suaave-project",
+      "kind": "news",
+      "title": "SINFONICA meets SUaaVE"
+    },
+    {
+      "path": "/sinfonica",
+      "source": "https://www.icoor.it/sinfonica",
+      "kind": "news",
+      "title": "SINFONICA"
+    },
+    {
+      "path": "/olga-5",
+      "source": "https://www.icoor.it/olga-5",
+      "kind": "news",
+      "title": "OLGA"
+    },
+    {
+      "path": "/we-are-hiring",
+      "source": "https://www.icoor.it/we-are-hiring",
+      "kind": "news",
+      "title": "Two new open positions!"
+    },
+    {
+      "path": "/mobidatalab-3",
+      "source": "https://www.icoor.it/mobidatalab-3",
+      "kind": "news",
+      "title": "MOBIDATALAB"
+    },
+    {
+      "path": "/5gmeta",
+      "source": "https://www.icoor.it/5GMETA",
+      "kind": "news",
+      "title": "5G META"
+    },
+    {
+      "path": "/5g-loginnov-2",
+      "source": "https://www.icoor.it/5g-loginnov-2",
+      "kind": "news",
+      "title": "5G LOGINNOV"
+    },
+    {
+      "path": "/improving-ev-charging-experience-to-speed-up-electric-mobility-revolution",
+      "source": "https://www.icoor.it/improving-ev-charging-experience-to-speed-up-electric-mobility-revolution",
+      "kind": "news",
+      "title": "Improving EV charging experience to speed up electric mobility revolution"
+    },
+    {
+      "path": "/elviten-vs-covid-19-the-winner-is-sustainable-mobility",
+      "source": "https://www.icoor.it/elviten-vs-covid-19-the-winner-is-sustainable-mobility",
+      "kind": "news",
+      "title": "ELVITEN vs COVID-19: the Winner is the Sustainable Mobility!"
+    },
+    {
+      "path": "/horizon-europe-icoors-contribute-to-the-next-research-and-innovation-framework-programme",
+      "source": "https://www.icoor.it/horizon-europe-icoors-contribute-to-the-next-research-and-innovation-framework-programme",
+      "kind": "news",
+      "title": "Horizon Europe: ICOOR’S Contribute to the Next Research and Innovation Framework Programme"
+    },
+    {
+      "path": "/masa-digital-day-in-modena",
+      "source": "https://www.icoor.it/masa-digital-day-in-modena",
+      "kind": "news",
+      "title": "The Smart Model Area in Modena"
+    },
+    {
+      "path": "/effra-workshop",
+      "source": "https://www.icoor.it/effra-workshop",
+      "kind": "news",
+      "title": "Digitalisation and Digital Platforms for Manufacturing"
+    },
+    {
+      "path": "/transparency-in-administration/statuto",
+      "source": "https://www.icoor.it/transparency-in-administration/statuto",
+      "kind": "page",
+      "title": "Statuto"
+    },
+    {
+      "path": "/transparency-in-administration/disposizioni-generali",
+      "source": "https://www.icoor.it/transparency-in-administration/disposizioni-generali",
+      "kind": "page",
+      "title": "Disposizioni generali"
+    },
+    {
+      "path": "/transparency-in-administration/organizzazione",
+      "source": "https://www.icoor.it/transparency-in-administration/organizzazione",
+      "kind": "page",
+      "title": "Organizzazione"
+    },
+    {
+      "path": "/transparency-in-administration/consulenti-e-collaboratori",
+      "source": "https://www.icoor.it/transparency-in-administration/consulenti-e-collaboratori",
+      "kind": "page",
+      "title": "Consulenti e collaboratori"
+    },
+    {
+      "path": "/transparency-in-administration/personale",
+      "source": "https://www.icoor.it/transparency-in-administration/personale",
+      "kind": "page",
+      "title": "Personale"
+    },
+    {
+      "path": "/transparency-in-administration/bandi-di-concorso",
+      "source": "https://www.icoor.it/transparency-in-administration/bandi-di-concorso",
+      "kind": "page",
+      "title": "Bandi di concorso"
+    },
+    {
+      "path": "/transparency-in-administration/performance",
+      "source": "https://www.icoor.it/transparency-in-administration/performance",
+      "kind": "page",
+      "title": "Performance"
+    },
+    {
+      "path": "/transparency-in-administration/enti-controllati",
+      "source": "https://www.icoor.it/transparency-in-administration/enti-controllati",
+      "kind": "page",
+      "title": "Enti controllati"
+    },
+    {
+      "path": "/transparency-in-administration/attivita-e-procedimenti",
+      "source": "https://www.icoor.it/transparency-in-administration/attivita-e-procedimenti",
+      "kind": "page",
+      "title": "Attività e procedimenti"
+    },
+    {
+      "path": "/transparency-in-administration/provvedimenti",
+      "source": "https://www.icoor.it/transparency-in-administration/provvedimenti",
+      "kind": "page",
+      "title": "Provvedimenti"
+    },
+    {
+      "path": "/transparency-in-administration/controlli-sulle-imprese",
+      "source": "https://www.icoor.it/transparency-in-administration/controlli-sulle-imprese",
+      "kind": "page",
+      "title": "Controlli sulle imprese"
+    },
+    {
+      "path": "/transparency-in-administration/bandi-di-gara-e-contratti",
+      "source": "https://www.icoor.it/transparency-in-administration/bandi-di-gara-e-contratti-2",
+      "kind": "page",
+      "title": "Bandi di gara e contratti"
+    },
+    {
+      "path": "/transparency-in-administration/sovvenzioni-contributi-sussidi-vantaggi-economici",
+      "source": "https://www.icoor.it/transparency-in-administration/sovvenzioni-contributi-sussidi-vantaggi-economici",
+      "kind": "page",
+      "title": "Sovvenzioni, contributi, sussidi, vantaggi economici"
+    },
+    {
+      "path": "/transparency-in-administration/bilanci",
+      "source": "https://www.icoor.it/transparency-in-administration/bilanci",
+      "kind": "page",
+      "title": "Bilanci"
+    },
+    {
+      "path": "/transparency-in-administration/beni-immobili-e-gestione-patrimonio",
+      "source": "https://www.icoor.it/transparency-in-administration/beni-immobili-e-gestione-patrimonio",
+      "kind": "page",
+      "title": "Beni immobili e gestione patrimonio"
+    },
+    {
+      "path": "/transparency-in-administration/controlli-e-rilievi-sull-amministrazione",
+      "source": "https://www.icoor.it/transparency-in-administration/controlli-e-rilievi-sullamministrazione",
+      "kind": "page",
+      "title": "Controlli e rilievi sull’amministrazione"
+    },
+    {
+      "path": "/transparency-in-administration/servizi-erogati",
+      "source": "https://www.icoor.it/transparency-in-administration/servizi-erogati",
+      "kind": "page",
+      "title": "Servizi erogati"
+    },
+    {
+      "path": "/transparency-in-administration/pagamenti-dell-amministrazione",
+      "source": "https://www.icoor.it/transparency-in-administration/pagamenti-dellamministrazione",
+      "kind": "page",
+      "title": "Pagamenti dell’amministrazione"
+    },
+    {
+      "path": "/transparency-in-administration/opere-pubbliche",
+      "source": "https://www.icoor.it/transparency-in-administration/opere-pubbliche",
+      "kind": "page",
+      "title": "Opere pubbliche"
+    },
+    {
+      "path": "/transparency-in-administration/pianificazione-e-governo-del-territorio",
+      "source": "https://www.icoor.it/transparency-in-administration/pianificazione-e-governo-del-territorio",
+      "kind": "page",
+      "title": "Pianificazione e governo del territorio"
+    },
+    {
+      "path": "/transparency-in-administration/informazioni-ambientali",
+      "source": "https://www.icoor.it/transparency-in-administration/informazioni-ambientali",
+      "kind": "page",
+      "title": "Informazioni ambientali"
+    },
+    {
+      "path": "/transparency-in-administration/interventi-straordinari-e-di-emergenza",
+      "source": "https://www.icoor.it/transparency-in-administration/interventi-straordinari-e-di-emergenza",
+      "kind": "page",
+      "title": "Interventi straordinari e di emergenza"
+    },
+    {
+      "path": "/transparency-in-administration/altri-contenuti",
+      "source": "https://www.icoor.it/transparency-in-administration/altri-contenuti",
+      "kind": "page",
+      "title": "Altri contenuti"
+    }
+  ],
+  "assets": {
+    "logo": "https://www.deib.polimi.it/allegati/pagineweb/243/0.jpg",
+    "home": "https://www.icoor.it/wp-content/uploads/2020/05/cropped-cropped-cropped-cropped-cropped-markus-spiske-wIUxLHndcLw-unsplash-scaled-2.jpg",
+    "home2": "https://www.icoor.it/wp-content/uploads/2020/06/cropped-cropped-anastasia-dulgier-OKOOGO578eo-unsplash-scaled-1.jpg",
+    "home3": "https://www.icoor.it/wp-content/uploads/2020/05/cropped-maksim-shutov-kdLKidl6Lrc-unsplash-scaled-2.jpg",
+    "traffic": "https://www.icoor.it/wp-content/uploads/2020/06/cropped-revolt-g-DpBFxFybs-unsplash-scaled-1.jpg",
+    "bologna": "https://www.icoor.it/wp-content/uploads/2020/06/cropped-luca-tacinelli-an9viHZs3w-unsplash-scaled-1.jpg",
+    "mobility": "https://www.icoor.it/wp-content/uploads/2020/06/cropped-sensei-minimal-d01u7AAsr7k-unsplash-scaled-1.jpg",
+    "projects": "https://www.icoor.it/wp-content/uploads/2020/05/cropped-cropped-cropped-markus-spiske-wIUxLHndcLw-unsplash-scaled-2-1.jpg",
+    "focus": "https://www.icoor.it/wp-content/uploads/2020/05/cropped-patrick-perkins-ETRPjvb0KM0-unsplash-scaled-1.jpg",
+    "research": "https://www.icoor.it/wp-content/uploads/2020/05/cropped-emil-widlund-ZtI4l8EvyUw-unsplash-scaled-1.jpg",
+    "keystone": "https://cordis.europa.eu/docs/results/horizon/101103/101103740_PS/keystone-01.jpg",
+    "sinfonica": "https://www.polito.it/sites/default/files/styles/card_desktop/public/2024-10/Sinfonia%20project.png?itok=YwW5OFN2",
+    "loginnov": "https://knowledgeplatform.etp-logistics.eu/pluginfile.php/9541/course/overviewfiles/Logo%20KP.png",
+    "olga": "https://static.wixstatic.com/media/804665_05302fcc7cc14d6fb21ec723b22108cd~mv2.png/v1/fit/w_2500%2Ch_1330%2Cal_c/804665_05302fcc7cc14d6fb21ec723b22108cd~mv2.png"
+  }
+}

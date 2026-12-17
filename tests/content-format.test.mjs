@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {safeLink,inlineParts,bodyBlocks,groupNavigation} from '../lib/content-format.mjs';
+import {rewriteTarget} from '../lib/routing.mjs';
+import {readFileSync} from 'node:fs';
+test('safe editable links; no scripts, data or protocol-relative URLs',()=>{for(const x of ['javascript:alert(1)','data:text/html,test','//evil.test','/\\evil.test','https://user:pass@example.com','https://test.com/\n'])assert.equal(safeLink(x),null);for(const x of ['/members-2','https://www.icoor.it/','mailto:info@icoor.it'])assert.equal(safeLink(x),x);assert.equal(inlineParts('[x](javascript:bad)')[0].href,undefined);});
+test('headings, lists, images and paragraphs remain editable plain text',()=>{const b=bodyBlocks('## Heading\nParagraph\n- One\n- Two\n![Logo](https://www.icoor.it/logo.png)');assert.deepEqual(b.map(x=>x.type),['heading','paragraph','list','image']);assert.equal(b[2].items.length,2);});
+test('nested CMS navigation and footer-only transparency',()=>{const r=groupNavigation([{path:'/',parent_path:null},{path:'/about',parent_path:null},{path:'/members',parent_path:'/about'},{path:'/transparency-in-administration',parent_path:null}]);assert.equal(r.length,2);assert.equal(r[1].children[0].path,'/members');});
+test('legacy WP URL spellings map to existing CMS records',()=>{assert.equal(rewriteTarget('/5GMETA').value,'/5gmeta');assert.equal(rewriteTarget('/transparency-in-administration/bandi-di-gara-e-contratti-2').value,'/transparency-in-administration/bandi-di-gara-e-contratti');});
+test('catalogue and migration coverage',()=>{const m=JSON.parse(readFileSync(new URL('../scripts/content-sources.json',import.meta.url)));assert.equal(m.pages.length,93);assert.equal(m.pages.filter(p=>p.kind==='project').length,34);assert.equal(m.pages.filter(p=>p.kind==='news').length,21);assert.equal(new Set(m.pages.map(p=>p.path)).size,93);const sql=readFileSync(new URL('../supabase/06_site_content.sql',import.meta.url),'utf8');assert.equal((sql.match(/INSERT INTO public.icoor_content AS c/g)||[]).length,93);assert.ok(sql.includes('ELSE c.body END'));});

@@ -1,3 +1,31 @@
+# ICOOR v4.0 — contenuti istituzionali e sito pubblico
+
+## Aggiornamento del progetto v3 già funzionante
+
+1. Fai una copia del database e del repository. Nel progetto ICOOR esistente, apri Supabase SQL Editor e verifica il file `supabase/06_site_content.sql`, poi eseguilo una sola volta. È una migrazione contenuti, non modifica schema, Auth, RLS o Storage. Inserisce i contenuti mancanti; aggiorna testi vuoti o identici ai seed originari, descrizioni vuote e navigazione ancora identica al seed. Conserva stati, allegati e modifiche ai testi già personalizzati. Non eseguire nuovamente `01_schema.sql` o `03_admin.sql`.
+2. Carica i file della v4 nella radice di GitHub, mantenendo le cartelle. Non serve cambiare repository, Vercel o le variabili d'ambiente. In alternativa usa lo ZIP patch, che contiene solo i file modificati rispetto alla v3. Non eliminare le cartelle v3 funzionanti.
+3. Verifica `/`, `/members-2`, `/european-projects`, `/keystone`, `/news-events`, `/transparency-in-administration`, `/admin` e `/api/health` (`release: 4.0.0`). Accedi al CMS e prova pubblicazione, allegati e navigazione.
+
+## Contenuti e provenienza
+
+Il file `scripts/content-sources.json` elenca le 93 schede e pagine e le fonti pubbliche. Include 34 schede progetti, 21 news, 23 categorie amministrative e 15 pagine istituzionali. Le descrizioni sono sintesi rielaborate in inglese del sito indicizzato; per le schede non completamente accessibili vengono indicati i collegamenti originali. I documenti individuati sono collegamenti esterni, non copie archiviate nel nuovo Storage. I numeri dei membri riflettono la pagina Members (9 università); la pagina About Us del sito originale riportava invece 8. Verificare eventuali aggiornamenti istituzionali e incarichi prima della pubblicazione definitiva.
+
+Il sito mostra i riferimenti alle immagini originali e a immagini/logo reperiti presso fonti istituzionali (Politecnico di Milano, Politecnico di Torino, CORDIS, ALICE e OLGA). Il download dei file immagine non era accessibile dall'ambiente di preparazione. Il logo e le immagini usano quindi URL esterni con fallback visivo. Per rendere indipendente il sito dai server originali, dopo avere verificato i diritti di riutilizzo, esegui nella cartella del repository:
+
+```sh
+python scripts/download_assets.py --authorized
+```
+
+Il comando scarica le risorse recuperabili, scrive `public/assets`, aggiorna `lib/local-assets.mjs` e produce `scripts/assets-report.json`. Carica questi file su GitHub insieme. Per caricare altre immagini e documenti usa il CMS: scegli Foto e documenti, carica il file e collegalo al contenuto. I testi supportano semplici titoli `## Titolo`, elenchi `- voce`, link `[testo](URL)` e immagini `![descrizione](URL)`; HTML e script non sono eseguiti. I loghi non reperiti non sono inventati.
+
+## Limiti da verificare prima della sostituzione del dominio
+
+La v4 è una ricostruzione funzionale/editoriale, non una copia pixel-per-pixel di Colibri. Non è stato possibile acquisire l'intero HTML/CSS WordPress, tutti i loghi e tutti gli allegati, né verificare l'aspetto reale delle immagini recuperate. L'archivio documentale e gli articoli integrali necessitano della migrazione autorizzata dal WordPress originale. Non dismettere il sito originale fino a verifica completa dei documenti, link, contenuti, ruoli e visualizzazione. I test unitari passano (18/18); la build completa Next.js e la migrazione sul Supabase remoto non sono state eseguite in questo ambiente. Gli script di importazione precedenti sono opzionali e richiedono revisione: non eseguirli alla cieca dopo questa migrazione.
+
+---
+
+## Documentazione tecnica precedente (v3, per riferimento)
+
 # ICOOR — sito pubblico e CMS · v3.0.0
 
 Applicazione Next.js con Supabase Postgres, Authentication e Storage privato. Il repository non contiene credenziali né dipende dagli account Sesto Continente. Il layout pubblico iniziale è una ricostruzione, non una copia pixel-perfect: occorre migrare e validare il materiale WordPress originale con autorizzazione. Le 23 categorie di Amministrazione trasparente sono preconfigurate.
