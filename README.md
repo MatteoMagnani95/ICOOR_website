@@ -1,3 +1,7 @@
+# ICOOR v5.1 — Visual refinement
+
+Aggiornamento grafico della v5: card di ricerca selezionabili e animate, titoli non numerati, rimozione dei contatori pubblici, fondi scientifici differenziati e layout responsive. I numeri scientifici, i nomi ufficiali e i dati amministrativi restano invariati. Nessuna nuova migrazione SQL. Il file storico `supabase/08_portfolio.sql` contiene la correzione v5.0.1 già distribuita; non rieseguirlo se la migrazione è stata completata.
+
 # ICOOR v5.0 — scientific website & research portfolio
 
 ## Aggiornamento dalla v4 (non reinstallare Supabase)
