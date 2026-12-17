@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {rewriteTarget,publicPathFromQuery,isMediaId} from '../lib/routing.mjs';
+const id='6bd48b11-ed51-4515-bab7-e8c58ca5626e';
+test('homepage and admin paths stay native',()=>{for(const path of ['/','/admin','/admin/settings'])assert.equal(rewriteTarget(path),null)});
+test('simple public path retains its original value',()=>{assert.deepEqual(rewriteTarget('/contact'),{pathname:'/router',key:'icoorPath',value:'/contact'});assert.equal(rewriteTarget('/router').value,'/router')});
+test('nested and new content paths route without special directories',()=>{for(const path of ['/transparency-in-administration/statuto','/content/new-project'])assert.deepEqual(rewriteTarget(path),{pathname:'/router',key:'icoorPath',value:path})});
+test('media URLs keep their id and invalid ids do not rewrite',()=>{assert.deepEqual(rewriteTarget('/api/media/'+id),{pathname:'/api/media',key:'id',value:id});assert.equal(rewriteTarget('/api/media/invalid'),null);assert.equal(isMediaId(null),false)});
+test('API, framework and static assets are untouched',()=>{for(const path of ['/api/health','/api/media','/_next/static/foo.js','/favicon.ico','/mirror/file','/%ZZ'])assert.equal(rewriteTarget(path),null)});
+test('internal query accepts only valid public paths',()=>{assert.equal(publicPathFromQuery('/contact'),'/contact');for(const path of [undefined,['/contact'],'/admin','/api/health','/','https://other.invalid'])assert.equal(publicPathFromQuery(path),null)});

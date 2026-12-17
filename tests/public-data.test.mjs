@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {publishedPage,routePath,healthResult} from '../lib/public-data.mjs';
+function client(result,trace=[]){return {from(table){trace.push(table);return {select(fields){trace.push(fields);return this},eq(k,v){trace.push([k,v]);return this},async maybeSingle(){if(result instanceof Error)throw result;return result}}}}}
+test('homepage query explicitly filters root and published',async()=>{const trace=[],page={path:'/',title:'ICOOR',status:'published'};assert.deepEqual(await publishedPage(client({data:page,error:null},trace),'/'),{state:'ok',page});assert.deepEqual(trace,['icoor_content','*',['path','/'],['status','published']]);});
+test('unconfigured, missing and error are distinct',async()=>{assert.equal((await publishedPage(null,'/')).state,'not_configured');assert.equal((await publishedPage(client({data:null,error:null}),'/')).state,'not_found');assert.equal((await publishedPage(client({error:{code:'42501'}}),'/')).state,'database_error');assert.equal((await publishedPage(client(new Error('offline')),'/')).state,'database_error');});
+test('nested URL segments and health payload do not expose secrets',()=>{assert.equal(routePath(['transparency-in-administration','statuto']),'/transparency-in-administration/statuto');assert.equal(routePath(undefined),'/');assert.deepEqual(healthResult({state:'database_error',code:'secret',page:{private:'x'}}),{ok:false,homepage:'database_error',release:'3.0.0'});});

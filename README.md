@@ -1,11 +1,23 @@
-# ICOOR — sito pubblico e CMS
+# ICOOR — sito pubblico e CMS · v3.0.0
 
 Applicazione Next.js con Supabase Postgres, Authentication e Storage privato. Il repository non contiene credenziali né dipende dagli account Sesto Continente. Il layout pubblico iniziale è una ricostruzione, non una copia pixel-perfect: occorre migrare e validare il materiale WordPress originale con autorizzazione. Le 23 categorie di Amministrazione trasparente sono preconfigurate.
+
+## Aggiornamento del progetto già pubblicato (v1/v2 → v3)
+
+**Non ricreare il database Supabase.** Le tabelle, i dati, i ruoli, lo storage e le variabili Vercel sono compatibili e non cambiano. Non rieseguire `01_schema.sql` né `03_admin.sql` se già configurati.
+
+1. Estrai lo ZIP. Fai un backup/commit del repository esistente. Rimuovi le cartelle obsolete `app/[[...slug]]`, `app/[...slug]`, `app/_components` e `app/api/media/[id]` se presenti. Non eliminare la directory `.git` locale.
+2. Copia tutti i file estratti alla radice del repository collegato a Vercel. Tutte le directory del nuovo archivio hanno nomi semplici. Il solo file nascosto è `.gitignore`, necessario per escludere segreti e artefatti locali. Non caricare `.env.local` o segreti. Rivedi il diff prima di pubblicare.
+3. Committa e invia su `main` (o sulla branch collegata). Vercel avvia la nuova build. `npm run build` verifica file e import, e segnala eventuali vecchie cartelle da eliminare.
+4. Nei Build Logs devono figurare `/`, `/router`, `/admin`, `/api/health`, `/api/media` e Proxy. `proxy.js` riscrive internamente i percorsi pubblici e i download: gli indirizzi esterni restano invariati. Apri `/api/health`: `{"ok":true,"homepage":"ok","release":"3.0.0"}` indica che la homepage è leggibile tramite le credenziali pubbliche. `not_configured` = variabili assenti/non valide; `database_error` = query/connessione fallita; `not_found` = homepage non visibile. L'endpoint restituisce 503 in caso di errore.
+5. Apri `/`, `/contact`, `/transparency-in-administration`, `/admin`; verifica accesso e lettura dei contenuti. Controlla la pubblicazione/ritiro e gli allegati in un ambiente di test, con dati fittizi. Se necessario, `supabase/05_existing_project_check.sql` esegue una verifica anonima in sola lettura (nessuna modifica).
+
+Le sezioni successive valgono per un'installazione da zero.
 
 ## 1. GitHub (account dedicato)
 
 1. Crea un repository privato vuoto, ad esempio `icoor-website`.
-2. Estrai lo ZIP. Carica i file **contenuti** nella cartella ICOOR-GitHub alla radice del repository, senza una cartella annidata aggiuntiva. Includi `.gitignore` e `.env.example` (nessuna credenziale reale).
+2. Estrai lo ZIP. Carica i file **contenuti** nello ZIP estratto alla radice del repository, senza una cartella annidata aggiuntiva. Includi `.gitignore` e `env.example` (nessuna credenziale reale).
 3. Se usi Git in locale: apri il terminale nella cartella estratta, quindi `git init`, `git add .`, `git commit -m "Initial ICOOR CMS"`, `git branch -M main`, `git remote add origin https://github.com/TUO-ACCOUNT/icoor-website.git`, `git push -u origin main`. Sostituisci TUO-ACCOUNT con l'account reale. Non caricare `node_modules`, `.env.local` o l'archivio privato originale.
 
 ## 2. Supabase
@@ -52,7 +64,7 @@ npm run build
 npm run dev
 ```
 
-Prima di avviare, copia `.env.example` in `.env.local` e configura i due valori. Visita http://localhost:3000/admin. Dopo `npm install` verifica gli aggiornamenti di sicurezza (`npm audit`), conferma la build e committa il `package-lock.json` generato; per installazioni successive usa `npm ci`. Le dipendenze dirette sono fissate; il lockfile non è stato generato in questo ambiente offline. I quattro test unitari locali non usano Supabase; non dimostrano l'effettiva sicurezza delle policy in produzione.
+Prima di avviare, copia `env.example` in `.env.local` e configura i due valori. Visita http://localhost:3000/admin. Dopo `npm install` verifica gli aggiornamenti di sicurezza (`npm audit`), conferma la build e committa il `package-lock.json` generato; per installazioni successive usa `npm ci`. Le dipendenze dirette sono fissate; il lockfile non è stato generato in questo ambiente offline. I test unitari locali non usano Supabase; verificano struttura, filtri, stati diagnostici e controlli locali, ma non dimostrano l'effettiva sicurezza delle policy in produzione.
 
 ### Collaudo obbligatorio su nuovo progetto (non sul sito reale)
 
@@ -63,6 +75,13 @@ Prima di avviare, copia `.env.example` in `.env.local` e configura i due valori.
 - Controlla Supabase Security Advisor, dipendenze, console browser e log Vercel; configura backup adeguati e revisione accessi. Valuta MFA per amministratori e limiti upload/scansione file prima del rilascio.
 - La build completa e l'esecuzione delle migrazioni su Supabase non sono state eseguite qui: mancano accesso alla rete npm e il nuovo account. Non puntare subito il dominio reale.
 
+## Verifiche della release 3.0.0
+
+- 13/13 test unitari superati in Node 22.
+- `npm run check` supera il controllo dei file richiesti e degli import relativi.
+- La build completa non è stata eseguita: `npm install` fallisce qui con EAI_AGAIN (risoluzione DNS del registry npm). Il lockfile non è disponibile. Verifica build e collegamento effettivo dal tuo Vercel. Le versioni delle dipendenze dirette sono quelle del pacchetto precedente, che sul tuo account ha raggiunto lo stato Ready.
+- Nessuna migrazione distruttiva o modifica a Supabase; nessun accesso al repository o al deployment del nuovo account. La replica grafica esatta e l'importazione integrale dei contenuti originali sono ancora da completare.
+
 ## Struttura
 
-`app/` frontend, CMS e route di download; `lib/` client Supabase e validazione; `supabase/` schema/seed/bootstrap/verifica; `scripts/` strumenti di migrazione; `tests/` test locali. Tutto il codice è modificabile in GitHub.
+`app/` frontend, CMS e route di download; `components/` componenti condivisi; `proxy.js` routing dinamico senza cartelle speciali; `lib/` client Supabase e validazione; `supabase/` schema/seed/bootstrap/verifica; `scripts/` strumenti di migrazione; `tests/` test locali. Tutto il codice è modificabile in GitHub.
