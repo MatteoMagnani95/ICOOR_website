@@ -1,4 +1,5 @@
 'use client';
+import {StudioImage} from './StudioImage.jsx';
 import {useState} from 'react';
 
 // Illustrative scientific motifs; the selected card animates, not an asserted computation.
@@ -12,17 +13,17 @@ const motifs=[
  ['M8 55H108M12 55V8M12 48Q40 52 54 28T106 12M12 48L45 40L68 44L106 24',[[12,48],[54,28],[106,12]]],
  ['M56 8L96 24L88 58L24 58L16 24ZM56 8L56 36L96 24M56 36L88 58M56 36L24 58M56 36L16 24',[[56,8],[96,24],[88,58],[24,58],[16,24],[56,36]]]
 ];
-export default function ResearchAreas({areas}) {
+export default function ResearchAreas({areas,urls}) {
   const [selected,setSelected]=useState(null);
   return <div className="area-grid" role="group" aria-label="Research areas">
     {areas.map((area,i)=>{
       const [path,nodes]=motifs[i%motifs.length];
       const active=selected===i;
       return <button type="button" className="area-card" key={i} aria-pressed={active} onClick={()=>setSelected(previous=>previous===i?null:i)}>
-        <svg className="area-icon" viewBox="0 0 116 68" aria-hidden="true" focusable="false">
+        {area.mediaId?<StudioImage id={area.mediaId} urls={urls} crop={area.crop} alt={area.title}/>:area.icon?<span className="area-icon">{area.icon}</span>:<svg className="area-icon" viewBox="0 0 116 68" aria-hidden="true" focusable="false">
           <path className="area-edges" d={path} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
           {nodes.map(([x,y],j)=><circle className="area-node" key={j} cx={x} cy={y} r="3" fill="currentColor" style={{'--node-delay':`${j*85}ms`}}/>)}
-        </svg>
+        </svg>}
         <span className="area-title">{area.title}</span>
         <span className="area-description">{area.description}</span>
       </button>;

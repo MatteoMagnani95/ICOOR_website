@@ -1,0 +1,49 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> icoor-cms@2.0.0 test
+> node --test tests/*.test.mjs
+
+✔ safe editable links; no scripts, data or protocol-relative URLs (2.060997ms)
+✔ headings, lists, images and paragraphs remain editable plain text (1.417565ms)
+✔ nested CMS navigation and footer-only transparency (0.699718ms)
+✔ legacy WP URL spellings map to existing CMS records (0.624885ms)
+✔ catalogue and migration coverage (3.389837ms)
+✔ public section headings have no numerical prefix or count (2.330636ms)
+✔ research icons respond to selection with reduced-motion support (0.767792ms)
+✔ 42 distinct records and grants, existing ZEV-UP path retained (1.855416ms)
+✔ all 42 have scientific summaries (0.384322ms)
+✔ nine priorities have verified grant dates (0.708342ms)
+✔ status follows dates, missing data stays unverified (0.868805ms)
+✔ filters combine, query finds acronym or grant, no false unknown programme (12.7324ms)
+✔ project logo never hotlinks; storage logo requires linked attachment (0.782834ms)
+✔ Dijkstra finds cost 8 and path A-C-D-E-F (1.614983ms)
+✔ Dijkstra handles disconnected graph, identical endpoints and rejects negative weights (0.511153ms)
+✔ migration has 42 records, no destructive changes or policy edits (1.202308ms)
+✔ homepage query explicitly filters root and published (1.733172ms)
+✔ unconfigured, missing and error are distinct (0.355879ms)
+✔ nested URL segments and health payload do not expose secrets (0.199762ms)
+✔ homepage and admin paths stay native (1.741023ms)
+✔ simple public path retains its original value (0.999952ms)
+✔ nested and new content paths route without special directories (0.232322ms)
+✔ media URLs keep their id and invalid ids do not rewrite (0.458734ms)
+✔ API, framework and static assets are untouched (0.325883ms)
+✔ internal query accepts only valid public paths (0.239132ms)
+✔ 23 unique categories; all in seed (4.785478ms)
+✔ reserved paths and traversal rejected (0.481668ms)
+✔ allowed files and size (1.1836ms)
+✔ schema explicitly enables RLS and private storage (0.327876ms)
+✔ real PostgreSQL engine: legacy schema, seed, portfolio, RLS, draft, publish, conflict, history, staff (3517.0988ms)
+✔ native sections stay intact unless explicit editable layout supplied (1.842537ms)
+✔ reorder is immutable and invalid drag ignored (0.52211ms)
+✔ image framing clamps zoom, coordinates, rotation and ratio (0.287305ms)
+✔ all nested references persist, original attachments remain separate (0.639267ms)
+✔ translation fallback keeps identity and native sections (0.405353ms)
+✔ theme and links are bounded (0.672207ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3898.141292

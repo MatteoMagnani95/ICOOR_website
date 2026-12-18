@@ -1,0 +1,2 @@
+import {frame,mediaUrl} from '../lib/studio.mjs';
+export function StudioImage({id,urls,alt='',crop={},src}){const f=frame(crop);return <div className="studio-image" style={{aspectRatio:f.ratio,overflow:'hidden'}}><img alt={alt} src={src||mediaUrl(id,urls)} style={{width:'100%',height:'100%',objectFit:f.zoom<1?'contain':'cover',objectPosition:f.x+'% '+f.y+'%',transformOrigin:f.x+'% '+f.y+'%',transform:'scale('+f.zoom+') rotate('+f.rotation+'deg)'}}/></div>}

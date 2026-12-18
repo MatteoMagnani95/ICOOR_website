@@ -1,0 +1,6 @@
+PASS login
+PASS visual headline
+PASS mobile + crop
+PASS card
+PASS header + footer + global design
+PASS: login, workspace, iframe, live edit, mobile width, photo crop, cards, reorder, draft, publish, history; mocked API.
