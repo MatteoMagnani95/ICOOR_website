@@ -1,0 +1,7 @@
+'use client';
+export default function TransparencyFields({form,setForm,media}){
+ const rows=Array.isArray(form.presentation?.transparency_documents)?form.presentation.transparency_documents:[];
+ const save=next=>setForm(f=>({...f,presentation:{...f.presentation,transparency_documents:next},media_ids:[...new Set([...f.media_ids,...next.map(x=>x.media_id).filter(Boolean)])]}));
+ const set=(i,k,v)=>save(rows.map((r,j)=>i===j?{...r,[k]:v}:r));
+ return <fieldset><legend>Documenti di amministrazione trasparente</legend><p>Seleziona un file già caricato. Sarà visibile al pubblico solo quando il contenuto è pubblicato.</p>{rows.map((r,i)=><div className="form-grid" key={i}><label>Titolo<input value={r.label||''} onChange={e=>set(i,'label',e.target.value)}/></label><label>Anno<input value={r.year||''} onChange={e=>set(i,'year',e.target.value)}/></label><label>Categoria<input value={r.category||''} onChange={e=>set(i,'category',e.target.value)}/></label><label>Documento<select value={r.media_id||''} onChange={e=>set(i,'media_id',e.target.value)}><option value="">Seleziona</option>{media.map(m=><option key={m.id} value={m.id}>{m.filename}</option>)}</select></label><button type="button" className="danger" onClick={()=>save(rows.filter((_,j)=>j!==i))}>Rimuovi riga</button></div>)}<button type="button" className="secondary" onClick={()=>save([...rows,{label:'',year:'',category:'',media_id:''}])}>+ Documento</button></fieldset>
+}

@@ -1,6 +1,9 @@
 import {NextResponse} from 'next/server';
+import {legacyRedirect} from './lib/legacy.mjs';
 import {rewriteTarget} from './lib/routing.mjs';
 export function proxy(request){
+  const legacy=legacyRedirect(request.nextUrl.pathname);
+  if(legacy){const url=request.nextUrl.clone();url.pathname=legacy;return NextResponse.redirect(url,308);}
   const target=rewriteTarget(request.nextUrl.pathname);
   if(!target)return NextResponse.next();
   const url=request.nextUrl.clone();
