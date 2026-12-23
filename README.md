@@ -1,56 +1,57 @@
-# ICOOR Studio 2.0
+# ICOOR v6.1 — migrazione dal CMS WordPress
+## Aggiornare dalla versione 6.0 o 6.0.1
 
-CMS visuale per il sito ICOOR. Evoluzione del sorgente v5.1 consegnato, non ricostruzione da zero. Next.js 16.4.6, React 19.3.1, Supabase Auth/PostgreSQL/Storage; deploy su Vercel. Il portfolio originale di 42 progetti, gli script, i seed, gli URL, i filtri di ricerca e la demo scientifica sono conservati. Il contenuto già presente nel database non viene sovrascritto dalla migrazione Studio.
+Usare la ZIP ICOOR_v6_1_aggiornamento.zip: contiene soltanto i file da sostituire, compresa la correzione pubblica v6.0.1. Non è necessario eseguire SQL di nuovo. Non cancellare i dati, non cambiare le variabili Vercel. Il gestionale ha dashboard, filtri, anteprime file, editor a schede, menu controllato e archivio con revisione affiancata.
 
-## Aggiornamento di un progetto esistente
+## Aggiornare la versione 5.1 esistente
 
-1. Crea un ambiente di staging isolato (progetto Supabase e Vercel distinti). Effettua un backup verificato di database e bucket Storage; replica i dati solo nello staging.
-2. Verifica che il database sia già al livello di `supabase/08_portfolio.sql` (eseguire i controlli in 09, senza rieseguire seed sul database esistente).
-3. Esegui **una sola volta** il file `supabase_migration.sql` (identico a `supabase/10_studio.sql`) nel SQL Editor del database di staging. È transazionale; è stato testato anche due volte consecutivamente.
-4. Estrai l'archivio. Nella radice del repository devono trovarsi `package.json`, `app/`, `components/`, `lib/`, `supabase/`, `scripts/` e `tests/`. Non caricare l'archivio stesso come unico file del repository.
-5. Con Node 22.x: `npm ci`, `npm test`, `npm run build`. Vercel usa Next.js come framework; imposta le variabili d'ambiente **del database di staging** secondo `env.example`. Non usare mai una chiave service-role o secret nel frontend.
-6. Apri `/admin`, accedi con un account esistente in Supabase Auth e presente in `icoor_staff`. Le credenziali precedenti sono conservate.
-7. Collauda pubblicazione, immagini, anteprima, link, ruoli e percorsi pubblici nello staging. Dopo accettazione e backup, applica la migrazione allo stesso database della produzione e pubblica il codice coordinatamente. I vecchi client amministrativi non potranno più scrivere direttamente nella tabella pubblica; questa è una modifica intenzionale per proteggere il workflow.
+**Non creare un nuovo progetto Supabase e non cancellare quello in uso.** I dati, gli utenti amministrativi, le pagine e il portfolio esistenti sono mantenuti. Questa versione usa lo stesso schema pubblico di v5.1, con due nuove tabelle private.
 
-## Nuovo database vuoto
+1. Prima di tutto esportare un backup dei dati del progetto Supabase in uso.
+2. In Supabase → SQL Editor → New query, eseguire integralmente `supabase/10_v6_schema.sql` (oppure il file separato ICOOR_v6_schema.sql). Non eseguire di nuovo gli SQL 01–09 su un progetto v5.1 già funzionante.
+3. In una nuova query eseguire integralmente **ICOOR_v6_dati_privati.sql** (consegnato a parte, NON va su GitHub). È una singola transazione: non eseguire solo un pezzo.
+4. Eseguire `supabase/11_v6_check.sql` (oppure ICOOR_v6_verifica.sql). Attese su un progetto v5.1 integro: 116 pagine, 117 voci menu, 4 articoli (3 pubblicati, 1 bozza), 28 progetti storici (26 pubblicati, 2 in revisione), 1281 riferimenti media e fino a 26 record di progetto con metadati storici. Le tabelle dell'archivio devono avere RLS abilitata e nessun permesso per anon.
+5. Estrarre la ZIP e caricare i file direttamente nella root del repository GitHub (Non caricare la ZIP come unico file). Usare preferibilmente GitHub Desktop; la struttura è app/, components/, lib/, scripts/, supabase/, tests/. Il file package-lock.json è incluso. Non includere node_modules, .next, file .env o l'archivio privato. Mantenere anche .gitignore.
+6. Vercel rileva il commit; mantenere le variabili Supabase già configurate e Node 22.x. Attendere la build e aprire prima un Preview Deployment. Non cambiare dominio del sito precedente finché il recupero dei contenuti non è completato.
 
-Per un'installazione completamente nuova, esegui in ordine 01_schema.sql, 02_seed.sql, 06_site_content.sql, 08_portfolio.sql, 10_studio.sql. 03_admin.sql richiede l'inserimento dell'UUID di un utente già creato via Supabase Auth. 04, 05, 07, 09 sono script di controllo, non migrazioni da applicare alla cieca. Per ulteriori istruzioni di importazione e sorgenti, vedi docs/README_v5_1_original.md.
+## Cosa è disponibile
+- /admin → Archivio CMS: ricerca, stato di revisione, testo e metadati originali. Se un percorso esiste già si può aprire il contenuto attuale o recuperare il testo originale nell'editor. Solo Salva cambia il database pubblico. I nuovi contenuti iniziano in bozza, fuori dal menu. I contenuti privati/protetti non vengono pubblicati automaticamente. I metadati storici dei 26 progetti pubblici vengono aggiunti alle schede esistenti senza sostituire i dati editoriali curati.
+- /admin → Menu: riordino drag & drop o frecce. Ogni contenuto ha una propria etichetta, posizione header/footer/entrambi e pagina padre. La gerarchia viene gestita separatamente. Le 117 voci del vecchio CMS sono consultabili in Archivio CMS: non vengono imposte in automatico al menu corrente.
+- Editor: testo e blocchi riordinabili, formattazione semplice; nessun HTML eseguibile importato.
+- Trasparenza: righe documentali per titolo, anno, categoria e allegato, disponibili nei contenuti sotto /transparency-in-administration. Verificare che ogni documento sia corretto e autorizzato prima di pubblicare. Non tutti i campi ACF preesistenti sono automaticamente riprodotti: i dati originari restano disponibili per revisione.
+- Progetti: portfolio v5.1, nove progetti prioritari, pagine di dettaglio, dati originali aggiunti ai 26 progetti pubblici e alias degli URL /projects/...
+- Contatti: campi equivalenti a Contact Form 7, invio opzionale con Turnstile + Resend. Senza configurazione il sito mostra l'indirizzo email. Nessuna email reale è stata inviata in fase di test.
 
-## Uso di Studio
+## Verifica dopo deployment
+Aprire / e /admin; con l'account staff esistente verificare Dashboard, contenuti, Archivio CMS, Menu, file. Controllare che visitando il sito senza accesso non siano visibili le bozze o l'archivio. Provare una bozza fittizia, riordino menu e un allegato innocuo, poi rimuoverli. Verificare /api/health (release 6.1.0), /european-projects, /projects/fenix e /transparency-in-administration.
 
-- **Dashboard:** riepilogo, bozze, verifica dei link interni nei testi.
-- **Contenuti:** filtra pagine, news, progetti e documenti; crea, duplica o modifica. Imposta la sezione padre, ordine, URL e visibilità nel menu. Una modifica URL può invalidare vecchi link; controlla la dashboard.
-- **Visual builder:** scegli una pagina, seleziona un blocco nell'anteprima oppure nella struttura. Trascina le sezioni o usa le frecce. Aggiungi testo, card, galleria, immagine, video, elenchi dinamici di news/progetti/documenti o call-to-action. Le sezioni native conservano il layout originale, ma sono riordinabili o nascondibili. Le copie di una sezione nativa condividono i campi della pagina; per contenuti indipendenti aggiungi sezioni personalizzate.
-- **Immagini:** scegli dalla libreria oppure carica; trascina nell'inquadratura, usa zoom 0.5–3×, spostamento X/Y, rapporto, rotazione a 90° e reset. Le modifiche sono parametri per singola collocazione, non distruggono il file. Le immagini attualmente già esistenti in Markdown mantengono la resa originale. Per inquadrarle nel nuovo editor usa copertina, allegato o una sezione foto.
-- **Anteprima:** iframe con lo stesso componente del sito pubblico, viewport 1440/768/390 px e opzione di adattamento alla colonna. Il blocco selezionato ha un bordo nell'anteprima; link disabilitati durante l'editing. La pagina corrente mostra il contenuto in lavorazione; gli altri contenuti sono quelli pubblicati. Questo non è un builder di layout arbitrario pixel per pixel.
-- **Media:** foto, PDF, Office, TXT, MP4; massimo 25 MB per file, upload multiplo anche via drag & drop, testo alternativo, preview e apertura. Per sostituire un'immagine o documento in una sezione carica il nuovo file, selezionalo e salva. Originali e file usati dalla cronologia restano intatti. Non è previsto un servizio separato di ottimizzazione/compressione dei file.
-- **Header, footer e design:** apri le voci dedicate. La configurazione globale è nella bozza della homepage: pubblicare la homepage per applicarla. Logo header/footer, dimensioni, nome, menu/etichette/link, contatti, link footer, colonne, palette, font, raggi, favicon. Alcuni stili dei componenti scientifici sono deliberatamente fissi.
-- **SEO e lingue:** descrizione e cover social, favicon globale, selettore lingua e traduzioni manuali di titolo, descrizione, testo, campi homepage e titoli/testi di sezioni personalizzate. Fallback all'inglese. Le etichette tecniche e il contenuto dettagliato dei progetti non hanno traduzione completa automatica; l'inglese rimane la lingua di base.
-- **Progetti:** acronimo, metadata, programma, grant, date, logo, categorie, fonti, contributo, impatto, budget, news e documenti correlati. I campi originali rimangono disponibili. L'ordine e la visibilità sono configurabili.
-- **Pubblicazione:** salvataggio manuale o automatico dopo 12 secondi di inattività. Una bozza persistente non cambia il sito pubblico. Gli admin pubblicano una pagina alla volta. Il salvataggio verifica versione e conflitti; in caso di conflitto, riaprire la pagina prima di riprovare. Undo/redo è locale alla sessione e alla revisione aperta. Cronologia delle pubblicazioni precedenti, ripristino come nuova bozza e successiva pubblicazione esplicita.
-- **Permessi:** editor salva bozze e gestisce media non distruttivamente; admin può pubblicare, ritirare, eliminare, scartare bozze e assegnare ruoli a utenti già registrati in Auth. La creazione e il reset degli account restano nella console Supabase.
+## Ripristinare immagini e documenti originali
+L'esportazione WordPress non include i binari: 1281 è il numero di riferimenti, non di file scaricati. Serve una copia locale autorizzata della cartella **wp-content/uploads** da hosting o backup aggiornato. Non caricarla su GitHub.
 
-## Criteri di sicurezza e dati
-
-Il browser usa soltanto una chiave pubblicabile. RLS su bozze e cronologia; funzioni RPC verificano ruolo lato database, controllo concorrenza per contenuto e data ultima versione. Le scritture dirette da authenticated su icoor_content sono revocate. Il sito pubblico usa client anonimo e legge solo published. Storage resta privato, URL firmati temporanei. Non inserire mai credenziali in questo ZIP. La migrazione non elimina le tabelle esistenti. L'eliminazione di record padre con figli viene bloccata dalla FK; spostare i figli prima di eliminare un padre.
-
-## Verifiche e limiti
-
-Vedi TEST_REPORT.md. I test unitari e SQL locali non sostituiscono il collaudo con Auth/Storage reali del progetto Supabase e con il dominio Vercel. Lo ZIP originario non contiene file asset locali per tutti i loghi (lib/local-assets.mjs era vuoto); i contenuti sorgente e i riferimenti vengono preservati, non sono stati scaricati nuovi asset. Nessuna modifica effettuata a produzione.
-
-## Comandi
+Il file `scripts/import_legacy_media.py` automatizza il confronto e caricamento nel bucket privato, usando un account staff già autorizzato. Python 3.9+ (senza librerie esterne). Prima effettuare una simulazione. Esempio Terminale macOS/Linux, dalla root del progetto:
 
 ```bash
-npm ci
-npm test
-npm run check
-npm run build
-npm run dev
+export ICOOR_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
+export ICOOR_SUPABASE_KEY="YOUR_PUBLISHABLE_OR_ANON_KEY"
+python3 scripts/import_legacy_media.py --uploads "/percorso/wp-content/uploads"
 ```
 
-Per ripetere il browser smoke test mock (senza produzione), con Chromium installato:
-```bash
-NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399 NEXT_PUBLIC_SUPABASE_ANON_KEY=local-test-key npm run dev -- --port 3101 --hostname 127.0.0.1
-# in un altro terminale
-CHROMIUM_PATH=/usr/bin/chromium node scripts/studio-browser-test.mjs
-```
+Per eseguire davvero il caricamento aggiungere `--apply` e confermare il progetto. Verranno chiesti email e password staff nel terminale. Nessuna service-role key. Il report CSV è privato. Formati: quelli ammessi nel bucket corrente, max 25 MB; file troppo grandi o non supportati sono elencati ma NON alterati. I file sono importati in libreria, non pubblicati. Nell'Archivio CMS, il recupero di un testo collega i riferimenti esatti a file già importati. Verificare a mano URL modificati, miniature, varianti, collegamenti e loghi. I contenuti v5.1 già pubblicati non vengono modificati in massa.
+
+## Configurare il modulo contatti (opzionale)
+1. Configurare un sito Cloudflare Turnstile per il dominio effettivo e una verifica del mittente su Resend.
+2. Pubblicare l'informativa privacy appropriata e inserire il relativo URL.
+3. Aggiungere in Vercel:
+   - NEXT_PUBLIC_SITE_URL: URL HTTPS canonico (il dominio deve coincidere con il dominio Turnstile; invio non attivo su anteprime con origine diversa)
+   - NEXT_PUBLIC_TURNSTILE_SITE_KEY: chiave pubblica Turnstile
+   - TURNSTILE_SECRET_KEY: segreto server
+   - RESEND_API_KEY: segreto server
+   - ICOOR_CONTACT_FROM: mittente verificato
+   - ICOOR_CONTACT_TO: destinatario autorizzato
+   - NEXT_PUBLIC_CONTACT_PRIVACY_URL: URL dell'informativa
+4. Redeploy e testare una richiesta reale autorizzata. Richiede configurazione esterna; nessun account o piano è stato attivato. Non salvare i segreti su GitHub.
+
+## Sviluppo e installazione nuova
+Per un nuovo ambiente vuoto, NON già operativo, seguire prima la guida README_v51.md per SQL 01, 02, 03, 06, 08; poi 10 e dati privati. Il codice non crea né resetta gli utenti. Copiare env.example in .env.local e inserire i valori del progetto. Avviare `npm ci`, `npm test`, `npm run build`, `npm run dev`.
+
+Limiti: la schermata plugin del vecchio WordPress non ha risposto (HTTP 500); non sono note e testate eventuali funzioni dei plugin non esportate. La grafica resta quella originale v5.1 sviluppata per il nuovo sito. È necessario collaudare i dati, i permessi, l'invio email e i flussi CMS sul progetto di destinazione. Non sostituire ancora il dominio originale.
